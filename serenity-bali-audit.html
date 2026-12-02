@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Serenity Bali — Complete UI/UX & Vercel Audit</title>
+  <style>
+    :root{--ink:#19372f;--forest:#173f35;--deep:#0e2e27;--paper:#f4f4ef;--sage:#e5ebdf;--lime:#c9dda0;--muted:#43574f;--red:#9b3b31;--amber:#805d16;--blue:#245d73;--line:#cbd3c7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1180px,calc(100% - 32px));margin:auto}header{background:var(--deep);color:#fff}header>div{width:min(1180px,calc(100% - 32px));margin:auto;padding:48px 0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}h1{max-width:850px;margin:12px 0;font-size:clamp(36px,6vw,72px)}h2{margin:0 0 16px;font-size:clamp(28px,4vw,42px)}h3{margin:0 0 8px;font-size:20px}p{margin:0 0 12px}header p{max-width:760px;color:#e5ebdf}a{color:inherit}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{padding:16px;overflow:auto;background:var(--deep);color:#fff;border-radius:12px;font-size:13px}section{padding:40px 0;border-bottom:1px solid var(--line)}.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}.metric{padding:20px;border-radius:14px;background:var(--sage)}.metric strong{display:block;font-size:30px;line-height:1.1}.metric span{font-size:13px;color:var(--muted)}.notice{padding:16px 18px;border-radius:12px;background:var(--lime);margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.finding{padding:20px;border-radius:14px;background:#fff}.finding p:last-child{margin-bottom:0}.severity{display:inline-block;margin-bottom:10px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:750}.high{background:#f8dfda;color:var(--red)}.medium{background:#f5eacb;color:var(--amber)}.low{background:#e0edf1;color:var(--blue)}.pass{background:#e0eedd;color:#285e32}.file{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.table-wrap{overflow-x:auto;border-radius:12px;background:#fff}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--sage);color:var(--forest)}tr:last-child td{border-bottom:0}ul{padding-left:20px}li{margin-bottom:7px}.small{font-size:13px;color:var(--muted)}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;padding:20px;border-radius:14px;background:#fff}.checks span:before{content:"✓";margin-right:8px;color:#376f37;font-weight:800}.footer-note{padding:28px 0 48px;color:var(--muted);font-size:13px}strong{font-weight:750}@media(max-width:760px){.summary{grid-template-columns:repeat(2,1fr)}.grid,.checks{grid-template-columns:1fr}header>div{padding:32px 0}section{padding:30px 0}th,td{padding:10px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="kicker">Read-only audit · 1 December 2026</div>
+      <h1>Serenity Bali UI/UX & Vercel audit</h1>
+      <p>Complete review of the local Next.js build at <code>http://127.0.0.1:3019/</code>, using real Chrome measurements, the Vercel Web Interface Guidelines, source inspection, responsive screenshots, keyboard/touch testing, and asset analysis.</p>
+      <p><strong>No site source or project configuration was changed during this audit.</strong> This standalone report is the only authored deliverable.</p>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">Executive summary</h2>
+      <p>No critical rendering, build, overflow, image-loading, keyboard-focus, or destination-link failures were found. The main problems are the strict spacing mismatch, undersized touch targets, mobile header congestion, stale navigation state in unlisted sections, and reliance on runtime image optimization without local responsive variants.</p>
+      <div class="summary">
+        <div class="metric"><strong>14</strong><span>actionable findings</span></div>
+        <div class="metric"><strong>3 high</strong><span>requirements, accessibility, deployment</span></div>
+        <div class="metric"><strong>6 medium</strong><span>UX, navigation, runtime performance</span></div>
+        <div class="metric"><strong>5 low</strong><span>content, visual consistency, edge cases</span></div>
+      </div>
+      <div class="notice"><strong>Important:</strong> Vercel image quota, storage, and bandwidth are different concerns. <code>unoptimized: true</code> avoids Vercel transformation quota; it does not make a 1600px source appropriate for a phone. Local responsive derivatives remain necessary.</div>
+    </section>
+
+    <section aria-labelledby="findings-title">
+      <h2 id="findings-title">All actionable mistakes and weaknesses</h2>
+      <div class="grid">
+        <article class="finding"><span class="severity high">High · requirement</span><h3>Spacing exceeds the requested 5px ceiling</h3><p>Section padding is 32px; grid gaps reach 86.4px; internal gaps and margins commonly reach 8–32px. This is not a one-token issue. The full measured inventory appears below.</p><p class="file">app/globals.css · .section, .story__grid, .faq__grid, cards, buttons, metadata rows</p><p><strong>Correction:</strong> define a 5px visual-gap ceiling, but preserve accessible hit areas with <code>min-height: 44px</code>. Do not achieve 5px spacing by shrinking touch targets or clipping text.</p></article>
+        <article class="finding"><span class="severity high">High · accessibility</span><h3>Most text-link targets are below 44px</h3><p>Measured text links are 32px high; contact and footer links are 36px; the mobile Book button is 40px. This affects Rooms & rates, Explore the menu, Treatments & prices, View all FAQs, contact links, social links, and others.</p><p class="file">app/globals.css · .text-link, .contact__list a, .footer__links a, .footer__bottom a, .header-book</p><p><strong>Correction:</strong> use at least 44×44px hit areas while retaining compact visual typography.</p></article>
+        <article class="finding"><span class="severity high">High · deployment</span><h3>Image delivery depends on Vercel runtime optimization</h3><p><code>next.config.ts</code> sets AVIF/WebP formats but not <code>unoptimized</code>. Every rendered image currently uses <code>/_next/image</code>. There are no local responsive variants. Disabling optimization alone would expose phones to the 2.8 MiB public asset set instead of the measured optimized mobile crawl of 158 KiB.</p><p class="file">next.config.ts:3–6 · app/page.tsx · components/hero.tsx · components/site-header.tsx</p><p><strong>Correction:</strong> during implementation, merge <code>unoptimized: true</code> into existing settings and generate local AVIF/WebP widths. Do not flip the setting without the derivatives.</p></article>
+        <article class="finding"><span class="severity medium">Medium · mobile UX</span><h3>The sticky mobile header consumes 19.4% of the viewport</h3><p>At 390×844 the header is 164px: a 68px brand/booking row plus two 48px navigation rows. The persistent header reduces reading space and makes the hero feel congested, especially with two booking actions and the stats panel.</p><p class="file">app/globals.css · @media (max-width: 700px) · components/site-header.tsx</p><p><strong>Correction:</strong> reduce its persistent footprint or make the secondary navigation non-sticky. Keep all links visible and avoid overlays.</p></article>
+        <article class="finding"><span class="severity medium">Medium · orientation</span><h3>Active navigation becomes stale in three sections</h3><p>Measured states: Permaculture leaves “Eat & spa” active; FAQ and booking leave “Contact” active. Users lose their position in the page even though the listed anchor sections update correctly.</p><p class="file">components/site-header.tsx:19–35</p><p><strong>Correction:</strong> observe all major sections and either add their destinations or intentionally clear/associate the active state.</p></article>
+        <article class="finding"><span class="severity medium">Medium · navigation UX</span><h3>First-party pages open in new tabs throughout</h3><p>Booking, rooms, schedule, menu, spa, story, offers, blog, and terms all use <code>target="_blank"</code> even though they are Serenity destinations. This creates unnecessary context switching, particularly on mobile.</p><p class="file">app/page.tsx · components/hero.tsx · components/site-header.tsx:64</p><p><strong>Correction:</strong> use same-tab navigation for first-party pages after deployment; reserve new tabs for genuinely external services and communicate that behavior.</p></article>
+        <article class="finding"><span class="severity medium">Medium · layout</span><h3>Viewport min-heights can create unused vertical bands</h3><p>Sections use <code>min-height: calc(100svh - header)</code> while several images and content groups have fixed maximum heights. On tall screens, the flex-centered group can leave hundreds of pixels unused, conflicting with the requirement to fill space without congestion.</p><p class="file">app/globals.css · .section, .story__image, .stay-card__image, .yoga__visual, .nourish-card__image</p><p><strong>Correction:</strong> use content-driven sizing with a lower min-height, or let media flex within the available height without cropping away meaning.</p></article>
+        <article class="finding"><span class="severity medium">Medium · client performance</span><h3>Motion is bundled for a simple FAQ accordion</h3><p>The only remaining Motion component is the FAQ height/opacity transition. The interaction is valid, but a native disclosure or CSS grid-row implementation could remove the library’s client-side cost and React state dependency.</p><p class="file">components/faq-list.tsx:1–56 · package.json:13</p><p><strong>Correction:</strong> consider native <code>&lt;details&gt;</code> or a short CSS disclosure transition. This is an optimization opportunity, not a broken interaction.</p></article>
+        <article class="finding"><span class="severity medium">Medium · caching</span><h3>Public images and fonts use max-age=0</h3><p>Responses for the original WebP and local WOFF2 files return <code>Cache-Control: public, max-age=0</code>. This forces revalidation and is weaker than immutable caching for versioned static assets.</p><p class="file">Observed response headers on /images/promo-02.webp and /fonts/montserrat-regular.woff2</p><p><strong>Correction:</strong> use fingerprinted filenames or long-lived immutable headers for generated responsive assets. Do not apply immutable caching to mutable filenames.</p></article>
+        <article class="finding"><span class="severity low">Low · brand/content</span><h3>The hero headline is generic</h3><p>“Find your calm in Canggu.” is readable and fits two lines, but it could describe any hospitality or wellness property. The original “green, serene home” idea is more distinctive and now appears only in the supporting sentence.</p><p class="file">components/hero.tsx</p><p><strong>Correction:</strong> restore a concise brand-specific line such as “Your green home in Canggu.” Keep the current two-line behavior.</p></article>
+        <article class="finding"><span class="severity low">Low · imagery</span><h3>Photography has inconsistent grading and perceived sharpness</h3><p>All subjects are appropriate and authentic. However, room, yoga, staff, food, and garden images vary noticeably in white balance, contrast, and softness. The result feels less art-directed than a single graded set.</p><p class="file">public/images/*.webp</p><p><strong>Correction:</strong> apply a restrained, consistent color grade during local export; do not replace the original subjects with stock imagery.</p></article>
+        <article class="finding"><span class="severity low">Low · content formatting</span><h3>The full-board price uses an informal hardcoded format</h3><p>“IDR 680K” is compact but not the locale-formatted presentation recommended by the interface guidelines. The amount itself is original content and must not change.</p><p class="file">app/page.tsx · package-card__price</p><p><strong>Correction:</strong> render <code>IDR&nbsp;680,000</code> using <code>Intl.NumberFormat</code> with the correct currency settings.</p></article>
+        <article class="finding"><span class="severity low">Low · error UX</span><h3>No branded 404 experience</h3><p>The app uses Next.js’s default not-found route. A mistyped or stale URL would break the visual and navigational continuity of the redesign.</p><p class="file">app/ · default /_not-found route</p><p><strong>Correction:</strong> add a compact branded not-found page with Home, Contact, and booking recovery links.</p></article>
+        <article class="finding"><span class="severity low">Low · state sharing</span><h3>Expanded FAQ state is not deep-linkable</h3><p>The accordion works with pointer and keyboard input, but its expanded answer exists only in React state. A visitor cannot share a link that opens a specific answer.</p><p class="file">components/faq-list.tsx:26–52</p><p><strong>Correction:</strong> optional improvement: use answer IDs and hash/query state without disrupting normal back-button behavior.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="spacing-title">
+      <h2 id="spacing-title">Measured spacing inventory</h2>
+      <p>These are computed values at 1440×900. Every value above 5px conflicts with the stated spacing ceiling. They are listed without changing the source.</p>
+      <div class="table-wrap"><table><thead><tr><th>Selector</th><th>Padding</th><th>Gap</th><th>Margin</th></tr></thead><tbody>
+        <tr><td>.section</td><td>32px 0</td><td>—</td><td>0</td></tr>
+        <tr><td>.site-header__inner</td><td>0</td><td>28px</td><td>0 40px</td></tr>
+        <tr><td>.desktop-nav</td><td>0</td><td>28.8px</td><td>left auto</td></tr>
+        <tr><td>.hero__actions</td><td>0</td><td>12px</td><td>24px top</td></tr>
+        <tr><td>.hero__content &gt; p</td><td>0</td><td>—</td><td>20px top</td></tr>
+        <tr><td>.story__grid</td><td>0</td><td>72px</td><td>0 40px</td></tr>
+        <tr><td>.stay__grid</td><td>0</td><td>20px</td><td>0</td></tr>
+        <tr><td>.nourish__grid</td><td>0</td><td>22px</td><td>0 40px</td></tr>
+        <tr><td>.contact__list</td><td>0</td><td>10px</td><td>20px 0 22px</td></tr>
+        <tr><td>.faq__grid</td><td>0</td><td>86.4px</td><td>0 40px</td></tr>
+        <tr><td>.faq-list</td><td>0</td><td>10px</td><td>0</td></tr>
+        <tr><td>.footer__grid</td><td>0</td><td>30px</td><td>0 40px</td></tr>
+        <tr><td>.footer__links</td><td>0</td><td>10px 18px</td><td>0</td></tr>
+        <tr><td>.button-row</td><td>0</td><td>16px</td><td>22px top</td></tr>
+        <tr><td>.story blockquote</td><td>16px 20px</td><td>—</td><td>20px 0</td></tr>
+        <tr><td>.story__award</td><td>14px 18px</td><td>16px</td><td>20px top</td></tr>
+        <tr><td>.package-card</td><td>24px</td><td>—</td><td>0</td></tr>
+        <tr><td>.package-card__price</td><td>14px 16px</td><td>—</td><td>16px bottom</td></tr>
+        <tr><td>.yoga__facts</td><td>0</td><td>8px</td><td>0</td></tr>
+        <tr><td>.yoga__facts li</td><td>12px 14px</td><td>—</td><td>0</td></tr>
+        <tr><td>.nourish-card__meta</td><td>12px 14px</td><td>10px 20px</td><td>16px bottom</td></tr>
+        <tr><td>.faq-item</td><td>0 20px</td><td>—</td><td>0</td></tr>
+        <tr><td>.faq-item button</td><td>16px 0</td><td>20px</td><td>0</td></tr>
+        <tr><td>.booking-cta__content</td><td>72px</td><td>—</td><td>0</td></tr>
+      </tbody></table></div>
+      <p class="small">UX safeguard: a 5px visual gap and a 44px interactive hit area are separate requirements. Use invisible hit-area extension or fixed minimum dimensions rather than compressing controls to 5px.</p>
+    </section>
+
+    <section aria-labelledby="section-title">
+      <h2 id="section-title">Section-by-section UI/UX review</h2>
+      <div class="table-wrap"><table><thead><tr><th>Area</th><th>What works</th><th>What needs correction</th></tr></thead><tbody>
+        <tr><td>Header & navigation</td><td>Correct section order; clear booking action; no overlay; native links; visible focus.</td><td>164px mobile sticky height; stale active state in three sections; new-tab first-party navigation.</td></tr>
+        <tr><td>Hero</td><td>Original HD pool image; two-line headline; readable supporting copy; exact tested viewport fit; no unwanted controls.</td><td>Generic headline; 12px action gap and other values exceed the requested ceiling; mobile space is constrained by the header.</td></tr>
+        <tr><td>Our story</td><td>Authentic team image, specific founders/year, balanced desktop split.</td><td>Tall-screen vertical underfill; 32px story-link target; inconsistent photo grade.</td></tr>
+        <tr><td>Eco stay</td><td>Correct room photography; real IDR price; working scroll drift; aligned cards; no slideshow numbering.</td><td>20px grid gap; 32px link targets; 1600px sources need responsive variants; informal price format.</td></tr>
+        <tr><td>Yoga</td><td>Working opposite-direction scroll effect; concise facts; strong contrast; real class image.</td><td>Class-package new tab; target sizing; source image needs local responsive derivatives.</td></tr>
+        <tr><td>Restaurant & spa</td><td>Appropriate original food/treatment images; hours and choices are immediately useful; aligned cards.</td><td>22px card gap; 32px text-link targets; repeated card treatment reduces visual variety.</td></tr>
+        <tr><td>Permaculture</td><td>Correct original garden image; working image drift; readable sustainability facts.</td><td>No corresponding active-menu state; view-driven composition can leave unused vertical space.</td></tr>
+        <tr><td>Contact</td><td>Complete address/phone/WhatsApp/email; useful map; desktop wheel over the map scrolled the page normally.</td><td>36px contact targets; third-party map remains an external dependency and should retain lazy loading.</td></tr>
+        <tr><td>FAQ</td><td>Keyboard/pointer operation passes; visible focus; concise answers; reduced-motion behavior.</td><td>Motion dependency for a simple disclosure; state is not shareable; spacing exceeds 5px.</td></tr>
+        <tr><td>Booking & footer</td><td>Authentic team photo; desktop last-section/footer fit measured exactly; complete legal/social links.</td><td>New-tab booking; sub-44px footer targets; no custom 404 recovery page.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section aria-labelledby="assets-title">
+      <h2 id="assets-title">Images, storage & runtime measurements</h2>
+      <div class="summary">
+        <div class="metric"><strong>2.8 MiB</strong><span>public images + fonts</span></div>
+        <div class="metric"><strong>0</strong><span>duplicate file groups</span></div>
+        <div class="metric"><strong>158 KiB</strong><span>full optimized mobile crawl</span></div>
+        <div class="metric"><strong>749 KiB</strong><span>full optimized desktop crawl</span></div>
+      </div>
+      <p class="small">Initial crawl: 62 KiB mobile / 626 KiB desktop. Local lab measurements showed zero CLS, zero long tasks, and no console errors. These are localhost measurements, not deployed field Core Web Vitals.</p>
+      <div class="table-wrap"><table><thead><tr><th>Asset</th><th>Dimensions</th><th>Current size</th><th>Audit note</th></tr></thead><tbody>
+        <tr><td>promo-02.webp</td><td>1600×1067</td><td>494.8 KiB</td><td>Hero; priority loading is correct; needs smaller mobile derivatives.</td></tr>
+        <tr><td>hostel-02.webp</td><td>1600×1200</td><td>464.9 KiB</td><td>Largest room asset; overprovisioned for card/mobile slots.</td></tr>
+        <tr><td>story-01.webp</td><td>1600×902</td><td>411.7 KiB</td><td>Authentic staff image; compress responsive variants locally.</td></tr>
+        <tr><td>hero-01.webp</td><td>1600×900</td><td>388.8 KiB</td><td>Permaculture image; lazy loading is correct.</td></tr>
+        <tr><td>food-05.webp</td><td>1600×1069</td><td>237.3 KiB</td><td>Appropriate subject; generate card-specific widths.</td></tr>
+        <tr><td>stay-01.webp</td><td>1600×774</td><td>241.2 KiB</td><td>Room card; retain original aspect ratio in metadata.</td></tr>
+        <tr><td>yoga-01.webp</td><td>1600×1068</td><td>209.7 KiB</td><td>Yoga image; retain current scroll behavior.</td></tr>
+        <tr><td>welcome-team.webp</td><td>1600×800</td><td>172.1 KiB</td><td>Closing team image; suitable and already comparatively efficient.</td></tr>
+        <tr><td>spa-01.webp</td><td>1600×756</td><td>81.4 KiB</td><td>Efficient source; avoid upscaling.</td></tr>
+        <tr><td>serenity-logo.webp</td><td>160×160</td><td>14.1 KiB</td><td>Correct native size; do not create larger copies.</td></tr>
+        <tr><td>Montserrat regular + bold</td><td>WOFF2</td><td>153.5 KiB</td><td>Self-hosted with next/font/local; retain font-display: swap.</td></tr>
+      </tbody></table></div>
+      <p><strong>Storage conclusion:</strong> 2.8 MiB is not large deployment storage. The more important production concerns are runtime transformation quota, mobile bandwidth, and cache efficiency. <code>node_modules</code> and <code>.next</code> are build artifacts/dependencies, not assets to upload manually.</p>
+    </section>
+
+    <section aria-labelledby="vercel-title">
+      <h2 id="vercel-title">Implementation-only Vercel optimization plan</h2>
+      <div class="notice"><strong>Not applied during this audit.</strong> Merge this into the existing configuration only when implementation begins.</div>
+      <pre><code>const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    unoptimized: true,
+  },
+};</code></pre>
+      <ol>
+        <li><strong>Keep the existing originals as the source of truth.</strong> Do not download new stock images or create redundant full-size copies.</li>
+        <li><strong>Generate practical local widths.</strong> Suggested widths: 480, 768, 1200, and 1600 only where the rendered slot can use them. Cards often need only 480/768/1200. Use WebP around quality 80 and AVIF around 45–55 after visual inspection.</li>
+        <li><strong>Use native <code>&lt;picture&gt;</code> for true responsive delivery.</strong> With <code>unoptimized: true</code>, <code>sizes</code> alone does not create smaller files. Supply AVIF/WebP <code>srcSet</code> variants, correct <code>sizes</code>, and intrinsic width/height.</li>
+        <li><strong>Preserve loading behavior.</strong> Hero and visible logo remain high priority; all below-fold imagery stays lazy with <code>decoding="async"</code>. Keep the current aspect-ratio reservations and zero CLS.</li>
+        <li><strong>Keep build tooling out of the client bundle.</strong> If Sharp is used, run it in a local/prebuild image script only. Generated variants should be deterministic and reviewed for sharpness.</li>
+        <li><strong>Avoid duplicate deployment weight.</strong> Keep originals outside the served public directory or serve only the used derivatives after verification. Do not upscale the logo or the already-efficient spa image.</li>
+        <li><strong>Add immutable caching only to fingerprinted assets.</strong> Keep mutable filenames on revalidation. Retain self-hosted WOFF2 fonts and the existing metadata.</li>
+        <li><strong>Recheck after implementation.</strong> Compare mobile/desktop transferred bytes, CLS, LCP on the deployed URL, image sharpness, and Vercel usage. Confirm no <code>/_next/image</code> requests remain.</li>
+      </ol>
+      <p class="small">Example local test produced a 32.8 KiB 390px hero WebP and roughly 15–28 KiB 390px content images at quality 80. These were in-memory measurements only; no derivative files were written during the audit.</p>
+    </section>
+
+    <section aria-labelledby="motion-title">
+      <h2 id="motion-title">Animation & interaction audit</h2>
+      <div class="checks">
+        <span>Hero load choreography uses transform/opacity</span>
+        <span>Hero root-scroll parallax changes with scroll position</span>
+        <span>Eco stay image drift verified at multiple positions</span>
+        <span>Yoga opposite-direction drift verified</span>
+        <span>Reduced-motion disables travel and autoplay behavior</span>
+        <span>Reveal content remains visible with fail-safe handling</span>
+        <span>FAQ supports keyboard and pointer input</span>
+        <span>All 38 content/footer focus targets passed settled checks</span>
+        <span>No play or pause buttons exist</span>
+        <span>No slideshow or image-movement numbering exists</span>
+        <span>No custom cursor, marquee, or scroll hijacking</span>
+        <span>Map desktop wheel input continued page scrolling</span>
+      </div>
+      <p class="small">The current FAQ height animation is a rare layout-animation exception, not a scroll-jank finding. The suggested native disclosure is primarily a bundle simplification.</p>
+    </section>
+
+    <section aria-labelledby="passes-title">
+      <h2 id="passes-title">Verified passes and non-mistakes</h2>
+      <div class="checks">
+        <span>Source design lint: 0 failures and 0 warnings</span>
+        <span>Rendered design inspector: 0 failures</span>
+        <span>TypeScript and production build pass</span>
+        <span>No horizontal overflow at tested viewports</span>
+        <span>No broken images or console errors</span>
+        <span>All meaningful images have descriptive alt text</span>
+        <span>Below-fold images use lazy loading</span>
+        <span>All 12 checked Serenity destination pages return HTTP 200</span>
+        <span>Visible keyboard focus throughout</span>
+        <span>Hero and desktop closing section/footer fit measured exactly</span>
+        <span>One self-hosted Montserrat family matches the original identity</span>
+        <span>Only original business imagery is used</span>
+      </div>
+      <p class="small">Inspector warnings not counted as defects: the warm ivory is intentional branding; its grey-body warning ignores the hero’s dark photo scrim; no video was added because no verified original clip was available. No stock footage should be introduced merely to silence that warning.</p>
+    </section>
+
+    <section aria-labelledby="method-title">
+      <h2 id="method-title">Method and limitations</h2>
+      <p>Sources reviewed: <code>app/</code>, <code>components/</code>, <code>next.config.ts</code>, <code>package.json</code>, and all files under <code>public/</code>. Vercel rules were refreshed from the <a href="https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md">Vercel Web Interface Guidelines</a>.</p>
+      <p>Rendered checks used installed Chrome through the DevTools protocol at 1920, 1440, 1366, 1280, 1024, 768, and 390px widths, plus targeted keyboard, touch, motion, focus, asset, and network measurements. The Google map’s internal iframe network weight is not fully represented in the parent-page request totals.</p>
+      <p>No production Vercel deployment or real-user Core Web Vitals data was available. Local LCP timings are not presented as production benchmarks. No real-device GPU recording was made; compositor-friendly properties and reduced-motion behavior were verified from code and Chrome execution.</p>
+    </section>
+
+    <section aria-labelledby="order-title">
+      <h2 id="order-title">Recommended implementation order</h2>
+      <ol>
+        <li>Resolve 44px touch targets and mobile header congestion.</li>
+        <li>Apply the requested 5px visual-gap system without reducing readability or hit areas.</li>
+        <li>Correct active navigation and first-party tab behavior.</li>
+        <li>Generate and verify local responsive image derivatives.</li>
+        <li>Merge <code>unoptimized: true</code>, implement native picture sources, and add safe caching.</li>
+        <li>Reduce unused viewport bands and simplify the FAQ client bundle.</li>
+        <li>Finish brand-specific copy, photo grading, price formatting, FAQ deep links, and the 404 page.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="footer-note"><main>End of audit · No configuration changes · No play/pause controls · No slideshow numbering · Original assets retained.</main></footer>
+</body>
+</html>
